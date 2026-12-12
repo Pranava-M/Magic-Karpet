@@ -1,18 +1,14 @@
-# 🪄 Magic Karpet — Invisibility Simulator
+# Magic Karpet — Invisibility Simulator
 
 > **Real-time computer vision invisibility effect using chroma keying, image masking, and live visual effects — all in Python.**
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python)
 ![OpenCV](https://img.shields.io/badge/OpenCV-4.x-green?logo=opencv)
 ![NumPy](https://img.shields.io/badge/NumPy-latest-orange?logo=numpy)
-![License](https://img.shields.io/badge/License-MIT-yellow)
-
-
 
 ---
 
-
-## ✨ What Is This?
+## What Is This?
 
 Magic Karpet is a fun, real-time invisibility simulator inspired by Harry Potter's invisibility cloak. Point your webcam at a **colored cloth**, and it disappears — replaced by the background captured at startup. Layer on effects like ghost trails, glitch, thermal vision, night vision, and more.
 
@@ -24,10 +20,10 @@ Magic Karpet is a fun, real-time invisibility simulator inspired by Harry Potter
 
 ---
 
-## 🎬 Effects
+## Effects
 
 |--------------------------------------------|---------------------------------------------------------|
-|           Effect                           |           Description                                   |
+| Effect                           | Description                                   |
 |--------------------------------------------|---------------------------------------------------------|
 | Classic Invisibility                       | Colored cloth seamlessly replaced by background         |
 | Phantom Mode                               | Ghostly echo trails + edge glow around invisible region |
@@ -38,7 +34,7 @@ Magic Karpet is a fun, real-time invisibility simulator inspired by Harry Potter
 
 ---
 
-## 📦 Requirements
+## Requirements
 
 - Python **3.8+**
 - A working **webcam**
@@ -64,19 +60,19 @@ numpy>=1.21.0
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/yourusername/magic-karpet.git
-cd magic-karpet
+git clone https://github.com/Pranava-M/Magic-Karpet.git
+cd Magic-Karpet
 ```
 
 ### 2. Run the script
 
 ```bash
-python magic_karpet.py
+python "magic karpet/magic.py"
 ```
 
 ### 3. Follow the on-screen instructions
@@ -90,7 +86,7 @@ python magic_karpet.py
 
 ---
 
-## ⌨️ Controls
+## ⌨ Controls
 
 | Key | Action |
 |-----|--------|
@@ -112,7 +108,7 @@ python magic_karpet.py
 
 ---
 
-## 🎨 Visual Presets
+## Visual Presets
 
 | Key | Preset | Effects Active |
 |-----|--------|----------------|
@@ -124,26 +120,26 @@ python magic_karpet.py
 
 ---
 
-## 🎯 Supported Colors
+## Supported Colors
 
 Press `M` to cycle through:
 
 | Color | Notes |
 |-------|-------|
-| 🔴 **Red** (default) | Best starting point — most distinct in HSV |
-| 🟢 **Green** | Classic chroma key color |
-| 🔵 **Blue** | Works well in warm-lit rooms |
-| 🟡 **Yellow** | Use in cooler-lit environments |
-| 🟣 **Purple** | Good contrast against natural backgrounds |
-| 🟠 **Orange** | Strong in daylight settings |
+| **Red** (default) | Best starting point — most distinct in HSV |
+| **Green** | Classic chroma key color |
+| **Blue** | Works well in warm-lit rooms |
+| **Yellow** | Use in cooler-lit environments |
+| **Purple** | Good contrast against natural backgrounds |
+| **Orange** | Strong in daylight settings |
 
 Use `+` / `-` to fine-tune how aggressively the color is detected.
 
 ---
 
-## 🛠️ Configuration
+## Configuration
 
-You can change defaults at the top of `magic_karpet.py`:
+You can change defaults at the top of `magic karpet/magic.py`:
 
 ```python
 DEFAULT_WIDTH       = 640   # Camera/window width
@@ -184,7 +180,7 @@ Then add `"pink"` to the `COLOR_CYCLE` list.
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 Press `S` at any time to save a screenshot. Files are saved to `magic_karpet_screenshots/` with timestamps:
 
@@ -196,7 +192,7 @@ magic_karpet_screenshots/
 
 ---
 
-## 💡 Tips for Best Results
+## Tips for Best Results
 
 | Tip | Why It Helps |
 |-----|-------------|
@@ -211,11 +207,12 @@ magic_karpet_screenshots/
 
 ---
 
-## 🧰 Project Structure
+## Project Structure
 
 ```
-magic-karpet/
-├── magic_karpet.py              # Main script — everything in one file
+Magic-Karpet/
+├── magic karpet/
+│   └── magic.py                 # Main script — everything in one file
 ├── requirements.txt             # Python dependencies
 ├── README.md                    # This file
 └── magic_karpet_screenshots/    # Auto-created on first screenshot
@@ -223,7 +220,7 @@ magic-karpet/
 
 ---
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
 **Webcam won't open**
 - Make sure no other app (Zoom, Teams, OBS) is using the camera
@@ -246,7 +243,7 @@ magic-karpet/
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Pull requests are welcome! Ideas for future improvements:
 
@@ -258,16 +255,15 @@ Pull requests are welcome! Ideas for future improvements:
 
 ---
 
-## 📄 License
-
-This project is open source under the [MIT License](LICENSE).
-
----
-
-## 🙏 Acknowledgement
+## Acknowledgement
 
 Built with:
 - [OpenCV](https://opencv.org/) — computer vision backbone
 - [NumPy](https://numpy.org/) — fast array operations
-- Inspired by classic chroma key / green screen techniques and, of course, Harry Potter ✨
-- For any doubts, you can contact me 
+- Inspired by classic chroma key / green screen techniques and, of course, Harry Potter 
+---
+
+### Author
+
+**Pranav Machireddy** — B.Tech Computer Science and Engineering, Amrita Vishwa Vidyapeetham  
+[Portfolio](https://pranav-machireddy.netlify.app) · [LinkedIn](https://www.linkedin.com/in/pranav-machireddy-554163311) · [GitHub](https://github.com/Pranava-M)
