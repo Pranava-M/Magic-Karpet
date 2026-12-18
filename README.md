@@ -220,6 +220,19 @@ Magic-Karpet/
 
 ---
 
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+The tests use synthetic frames instead of a webcam. They hold a cloth of each supported colour in front of a known
+background and check that it disappears, render every combination of effects, and check background capture with
+dropped frames and what happens when the camera disconnects. CI runs them on every pull request.
+
+---
+
 ## Troubleshooting
 
 **Webcam won't open**
