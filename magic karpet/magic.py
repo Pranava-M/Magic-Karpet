@@ -154,6 +154,7 @@ def capture_background(cap, num_frames=BG_CAPTURE_FRAMES):
     cv2.namedWindow(countdown_window, cv2.WINDOW_NORMAL)
 
     bg_accumulator = None
+    captured = 0
 
     for i in range(num_frames):
         ret, frame = cap.read()
@@ -167,6 +168,7 @@ def capture_background(cap, num_frames=BG_CAPTURE_FRAMES):
             bg_accumulator = np.float64(frame)
         else:
             bg_accumulator += frame.astype(np.float64)
+        captured += 1
         progress_frame = frame.copy()
         pct    = int((i + 1) / num_frames * 100)
         bar_w  = int(frame.shape[1] * pct / 100)
@@ -192,7 +194,9 @@ def capture_background(cap, num_frames=BG_CAPTURE_FRAMES):
         print("[ERROR] No frames captured for background!")
         sys.exit(1)
 
-    background = bg_accumulator / num_frames
+    # Average over the frames actually captured: dividing by num_frames darkened the background
+    # whenever the camera dropped frames (common while it warms up).
+    background = bg_accumulator / captured
     print("[BG] Background captured successfully!\n")
     return background
 
@@ -833,13 +837,23 @@ def main_loop(cap, state):
 
     cv2.namedWindow(WINDOW_TITLE, cv2.WINDOW_NORMAL)
     running = True
+    failed_reads = 0
+    max_failed_reads = 100  # about 5 seconds
 
     while running:
         ret, raw = cap.read()
         if not ret:
-            print("[WARNING] Frame read failed. Retrying...")
-            time.sleep(0.05)
+            failed_reads += 1
+            if failed_reads == 1:
+                print("[WARNING] Camera stopped sending frames. Retrying...")
+            if failed_reads >= max_failed_reads:
+                print("[ERROR] Lost the camera. Check that it is connected, then start Magic Karpet again.")
+                break
+            # Keep the window responsive (and Q working) while waiting for the camera.
+            if (cv2.waitKey(50) & 0xFF) == ord('q'):
+                break
             continue
+        failed_reads = 0
 
         state["fps"]         = fps_tracker.tick()
         state["frame_count"] += 1
